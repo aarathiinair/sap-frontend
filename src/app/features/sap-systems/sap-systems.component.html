@@ -1,0 +1,166 @@
+<app-image-banner></app-image-banner>
+
+<div class="sap-systems-container">
+
+  <!-- Header Row -->
+  <div class="header-row">
+    <h2 class="title">{{ isAdding ? 'Add SAP System' : isEditing ? 'Edit SAP System' : 'SAP Systems' }}</h2>
+    <button mat-raised-button color="primary" class="add-btn" *ngIf="!isAdding && !isEditing" (click)="startAdd()">
+      + Add System
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div class="spinner-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <!-- Add / Edit Form -->
+  <div *ngIf="isAdding || isEditing" class="form-container">
+    <form [formGroup]="sapSystemForm">
+      <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>System Number <span class="required">*</span></mat-label>
+          <input matInput formControlName="system_number" placeholder="e.g. 000000000311731004" />
+          <mat-error *ngIf="sapSystemForm.get('system_number')?.hasError('required')">System Number is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>System Name</mat-label>
+          <input matInput formControlName="system_name" placeholder="e.g. QSP - EP Testportal" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>System ID</mat-label>
+          <input matInput formControlName="system_id" placeholder="e.g. QSP" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>System Role</mat-label>
+          <input matInput formControlName="system_role" placeholder="e.g. Production" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Deployment Model</mat-label>
+          <input matInput formControlName="deployment_model" placeholder="e.g. On-Premise" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Installation Name</mat-label>
+          <input matInput formControlName="installation_name" placeholder="e.g. SAP ERP" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Installation Number</mat-label>
+          <input matInput formControlName="installation_number" placeholder="e.g. 20134915" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Software Product</mat-label>
+          <input matInput formControlName="software_product" placeholder="e.g. SAP ERP 6.0" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Priority Level <span class="required">*</span></mat-label>
+          <mat-select formControlName="priority_level">
+            <mat-option *ngFor="let p of priorityOptions" [value]="p">{{ p }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="sapSystemForm.get('priority_level')?.hasError('required')">Priority Level is required</mat-error>
+        </mat-form-field>
+
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button mat-raised-button class="btn-reset" type="button" (click)="resetForm()">Reset</button>
+        <button mat-raised-button class="btn-cancel" type="button" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" class="btn-save" type="button" (click)="saveSapSystem()">
+          {{ isEditing ? 'Update' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!isAdding && !isEditing" class="mat-elevation-z8 table-wrapper">
+    <mat-table [dataSource]="dataSource">
+
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <button mat-icon-button (click)="startEdit(row)" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteSapSystem(row)" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="system_name">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">System Name<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row"><strong>{{ row.system_name || '-' }}</strong></mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="system_number">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">System Number<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.system_number }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="system_id">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">System ID<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.system_id || '-' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="system_role">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">System Role<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.system_role || '-' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="deployment_model">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">Deployment Model<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.deployment_model || '-' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="installation_name">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">Installation Name<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.installation_name || '-' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="installation_number">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">Installation Number<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.installation_number || '-' }}</mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="software_product">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">Software Product<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">
+          <div class="scrollable-content">{{ row.software_product || '-' }}</div>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="priority_level">
+        <mat-header-cell *matHeaderCellDef appResizable class="resizable-header">Priority<div class="resize-handle"></div></mat-header-cell>
+        <mat-cell *matCellDef="let row">{{ row.priority_level || '-' }}</mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell no-data-cell" [attr.colspan]="displayedColumns.length">No SAP systems found.</td>
+      </tr>
+
+    </mat-table>
+
+    <mat-paginator
+      [length]="totalRows"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  </div>
+
+</div>

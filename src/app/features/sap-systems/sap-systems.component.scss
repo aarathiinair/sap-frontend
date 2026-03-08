@@ -1,0 +1,173 @@
+$primary-green: #4CAF50;
+$dark-grey-button: #424242;
+$light-grey-button: #e0e0e0;
+$error-red: #dc3545;
+$edit-icon-grey: #616161;
+$border-color: rgba(0, 0, 0, 0.12);
+
+.sap-systems-container {
+  padding: 24px;
+  max-width: 100%;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $primary-green;
+    margin: 0;
+  }
+
+  .add-btn {
+    background-color: $primary-green !important;
+    color: white !important;
+    font-weight: 500;
+  }
+}
+
+.spinner-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.form-container {
+  background: white;
+  padding: 24px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 24px;
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    row-gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    gap: 15px;
+
+    button {
+      flex: 1;
+      height: 40px;
+      font-weight: 400;
+      border-radius: 4px;
+      text-transform: none;
+    }
+
+    .btn-reset {
+      background-color: $dark-grey-button !important;
+      color: white !important;
+    }
+
+    .btn-cancel {
+      background-color: $light-grey-button !important;
+      color: #333 !important;
+    }
+
+    .btn-save {
+      background-color: $primary-green !important;
+      color: white !important;
+
+      &:hover {
+        background-color: darken($primary-green, 5%) !important;
+      }
+    }
+  }
+}
+
+.required {
+  color: $error-red;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.mat-mdc-header-cell {
+  background-color: #2e2e2e !important;
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 12px 16px !important;
+  position: relative;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+
+  .resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 10;
+
+    &:hover {
+      background-color: rgba($primary-green, 0.5);
+    }
+  }
+}
+
+.mat-mdc-cell {
+  display: table-cell !important;
+  padding: 12px 16px !important;
+  font-size: 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid $border-color;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.mat-mdc-row:nth-child(even) {
+  background-color: #fcfcfc;
+}
+
+.mat-mdc-row:hover {
+  background-color: #f1f1f1 !important;
+}
+
+.scrollable-content {
+  max-height: 80px;
+  overflow-y: auto;
+  padding-right: 5px;
+  line-height: 1.4;
+  font-size: 13px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+  }
+}
+
+.no-data-cell {
+  text-align: center;
+  padding: 24px !important;
+  color: #999;
+  font-style: italic;
+}
+
+body.resizing {
+  cursor: col-resize !important;
+  user-select: none !important;
+}

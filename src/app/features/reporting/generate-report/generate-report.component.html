@@ -1,0 +1,39 @@
+<app-image-banner></app-image-banner>
+
+<div class="report-container">
+    <div class="report-header">
+        <h2>Data Report Generation</h2>
+        <p class="subtitle">Select a source to view data and export custom reports.</p>
+    </div>
+
+    <div class="source-selector-wrapper">
+        <label class="static-input-label">Select Data Source<span class="required-asterisk">*</span></label>
+        <mat-form-field appearance="outline" class="custom-form-field">
+            <mat-select [(value)]="selectedSource" placeholder="Choose a source...">
+                <mat-option [value]="null">-- Select Source --</mat-option>
+                <mat-option *ngFor="let s of sources" [value]="s.value">
+                    {{ s.label }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <hr class="section-divider" *ngIf="selectedSource">
+
+    <div [ngSwitch]="selectedSource" class="report-content">
+        <app-controlup-reporting *ngSwitchCase="'ControlUp'"></app-controlup-reporting>
+        <app-certificates-reporting *ngSwitchCase="'Certificates'"></app-certificates-reporting>
+        <app-prtg-reporting *ngSwitchCase="'PRTG'"></app-prtg-reporting>
+        <app-imc-reporting *ngSwitchCase="'IMC'"></app-imc-reporting>
+        <app-microsoft-reporting *ngSwitchCase="'Microsoft'"></app-microsoft-reporting>
+        <app-sap-reporting *ngSwitchCase="'SAP'"></app-sap-reporting>
+        <app-gms-reporting *ngSwitchCase="'GMS'"></app-gms-reporting>
+
+        <div *ngSwitchDefault class="no-source-selected">
+            <div class="empty-state-card">
+                <mat-icon>analytics</mat-icon>
+                <p>Please select a data source from the dropdown above.</p>
+            </div>
+        </div>
+    </div>
+</div>

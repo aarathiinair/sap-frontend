@@ -1,0 +1,87 @@
+@import '../shared-styles.scss';
+
+.cert-report-wrapper {
+    padding: 10px 0;
+}
+
+// Grid layout for 4 filter fields
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.status-chip {
+    // Changed from inline-block to flex to prevent text clipping
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 6px 6px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+    
+    // Reduce min-width slightly or use width: fit-content
+    width: fit-content;
+    min-width: 90px; 
+    margin: 0 auto; // Centers the chip inside the table cell
+    text-transform: uppercase;
+
+    &.active {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid rgba(46, 125, 50, 0.2);
+    }
+
+    &.expiring-soon {
+        background-color: #fffde7;
+        color: #f57f17;
+        border: 1px solid rgba(245, 127, 23, 0.2);
+    }
+
+    &.expired {
+        background-color: #ffebee;
+        color: #c62828;
+        border: 1px solid rgba(198, 40, 40, 0.2);
+    }
+}
+
+// Ensure the table cell doesn't squash the chip
+.mat-column-calculated_status {
+    padding: 0 8px !important;
+    display: flex;
+    justify-content: center;
+    overflow: visible !important; // Allows the pill border to show fully
+}
+
+// No Data Footer Styling
+.mat-row-no-data {
+    mat-footer-cell {
+        justify-content: center;
+        font-style: italic;
+        color: #666;
+        padding: 20px !important;
+    }
+}
+
+// Responsiveness
+@media (max-width: 1200px) {
+    .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .filters-grid {
+        grid-template-columns: 1fr;
+    }
+    .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+        button { width: 100%; }
+    }
+}
